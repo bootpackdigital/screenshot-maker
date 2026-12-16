@@ -86,4 +86,9 @@ EXPOSE 3000
 
 # `next start`, the same thing nixpacks ran. This app has no database, so there
 # is nothing to migrate on boot.
-CMD ["npx", "next", "start"]
+#
+# Run Next directly rather than through `npx`/`npm start`. Next handles SIGTERM
+# itself (closes the server and exits). Behind an npm wrapper, every deploy's
+# shutdown of the old container also logged five `npm error ... signal SIGTERM`
+# lines, which tripped the "App error logs" alert in Grafana.
+CMD ["node", "node_modules/next/dist/bin/next", "start"]
