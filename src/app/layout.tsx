@@ -1,6 +1,6 @@
 import "./globals.css";
 
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
 const geistSans = Geist({
@@ -20,6 +20,14 @@ const description = "Screenshot any URL with a single API call.";
 // opengraph-image.png / twitter-image.png / icon.svg / apple-icon.png sit
 // alongside this file, so Next wires the tags up from the file conventions.
 // metadataBase is what turns those into the absolute URLs crawlers need.
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f7fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#020617" },
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title,

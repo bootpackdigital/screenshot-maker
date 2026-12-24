@@ -102,7 +102,7 @@ export const UrlBuilderForm = () => {
   }, [url, key, width, height, scale, quality, fullPage, type]);
 
   return (
-    <div className="grid gap-8 rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-900/[.04] sm:p-8">
+    <div className="grid gap-8 rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-900/[.04] sm:p-8 dark:border-transparent dark:bg-slate-900 dark:shadow-none dark:inset-ring dark:inset-ring-white/5">
       <FormProvider {...methods}>
         <form
           method="GET"
@@ -173,7 +173,7 @@ export const UrlBuilderForm = () => {
         </form>
       </FormProvider>
 
-      <div className="rounded-2xl bg-slate-950 p-5 text-slate-100">
+      <div className="rounded-2xl bg-slate-950 p-5 text-slate-100 dark:inset-ring dark:inset-ring-white/10">
         <h3 className="text-sm font-semibold text-white">Generated URL</h3>
         <div className="mt-3">
           <code className="text-xs leading-6 sm:text-sm">
@@ -260,10 +260,10 @@ const SelectField = ({
 };
 
 const styles = {
-  label: "mb-2 block text-sm font-medium text-slate-700",
+  label: "mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300",
   inputText:
-    "block w-full appearance-none rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-slate-950 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10",
+    "block w-full appearance-none rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-slate-950 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 dark:border-white/20 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/20",
   checkbox:
-    "my-1 inline-block size-7 appearance-none rounded-lg border border-slate-300 bg-white transition checked:border-indigo-600 checked:bg-indigo-600 checked:ring-4 checked:ring-indigo-500/15",
-  error: "mt-1 block text-sm text-red-600",
+    "my-1 inline-block size-7 appearance-none rounded-lg border border-slate-300 bg-white transition checked:border-indigo-600 checked:bg-indigo-600 checked:ring-4 checked:ring-indigo-500/15 dark:border-white/25 dark:bg-slate-950 dark:checked:border-indigo-500 dark:checked:bg-indigo-500 dark:checked:ring-indigo-400/20",
+  error: "mt-1 block text-sm text-red-600 dark:text-rose-400",
 };

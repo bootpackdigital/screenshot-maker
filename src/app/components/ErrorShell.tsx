@@ -20,33 +20,33 @@ export const ErrorShell = ({
   statusTone: "amber" | "rose";
   children: ReactNode;
 }) => (
-  <div className="flex min-h-screen flex-col overflow-hidden bg-[#f7f7fb] text-slate-950">
+  <div className="flex min-h-screen flex-col overflow-hidden bg-[#f7f7fb] text-slate-950 dark:bg-slate-950 dark:text-slate-100">
     <div className="relative isolate flex flex-1 flex-col">
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[38rem] bg-[radial-gradient(circle_at_15%_0%,#e0e7ff_0,transparent_32%),radial-gradient(circle_at_80%_8%,#dbeafe_0,transparent_29%)]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[38rem] bg-[radial-gradient(circle_at_15%_0%,#e0e7ff_0,transparent_32%),radial-gradient(circle_at_80%_8%,#dbeafe_0,transparent_29%)] dark:bg-[radial-gradient(circle_at_15%_0%,rgba(99,102,241,0.16)_0,transparent_32%),radial-gradient(circle_at_80%_8%,rgba(59,130,246,0.12)_0,transparent_29%)]" />
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6 lg:px-8">
         <Link
           href="/"
-          className="flex items-center gap-3 font-semibold tracking-tight"
+          className="flex items-center gap-3 font-semibold tracking-tight dark:text-white"
         >
-          <Logo className="size-9 text-indigo-600" />
+          <Logo className="size-9 text-indigo-600 dark:text-indigo-400" />
           <span>Screenshot Maker</span>
         </Link>
       </header>
       <main className="mx-auto grid w-full max-w-6xl flex-1 gap-12 px-6 pb-24 pt-10 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:px-8">
         <div className="max-w-2xl">
-          <p className="mb-6 inline-flex rounded-full border border-indigo-200 bg-white/70 px-3 py-1 text-xs font-semibold tracking-wide text-indigo-700 shadow-sm">
+          <p className="mb-6 inline-flex rounded-full border border-indigo-200 bg-white/70 px-3 py-1 text-xs font-semibold tracking-wide text-indigo-700 shadow-sm dark:border-indigo-400/20 dark:bg-indigo-500/10 dark:text-indigo-300 dark:shadow-none">
             {eyebrow}
           </p>
-          <h1 className="text-4xl font-semibold leading-[1.05] tracking-[-0.045em] text-slate-950 sm:text-5xl lg:text-6xl">
+          <h1 className="text-4xl font-semibold leading-[1.05] tracking-[-0.045em] text-slate-950 sm:text-5xl lg:text-6xl dark:text-white">
             {title}
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
+          <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600 dark:text-slate-300">
             {description}
           </p>
           <div className="mt-9 flex flex-wrap gap-3">{children}</div>
         </div>
-        <div className="relative rounded-[2rem] border border-white/70 bg-white p-3 shadow-2xl shadow-indigo-950/10">
-          <div className="overflow-hidden rounded-[1.45rem] border border-slate-200 bg-slate-950 p-4 text-sm shadow-inner">
+        <div className="relative rounded-[2rem] border border-white/70 bg-white p-3 shadow-2xl shadow-indigo-950/10 dark:border-transparent dark:bg-slate-900 dark:shadow-none dark:inset-ring dark:inset-ring-white/5">
+          <div className="overflow-hidden rounded-[1.45rem] border border-slate-200 bg-slate-950 p-4 text-sm shadow-inner dark:border-white/10 dark:shadow-none">
             <div className="mb-8 flex gap-1.5">
               <span className="size-2.5 rounded-full bg-rose-400" />
               <span className="size-2.5 rounded-full bg-amber-300" />
@@ -76,8 +76,8 @@ export const ErrorShell = ({
         </div>
       </main>
     </div>
-    <footer className="border-t border-slate-200 bg-white">
-      <div className="mx-auto max-w-6xl px-6 py-8 text-sm text-slate-500 lg:px-8">
+    <footer className="border-t border-slate-200 bg-white dark:border-white/10 dark:bg-slate-950">
+      <div className="mx-auto max-w-6xl px-6 py-8 text-sm text-slate-500 lg:px-8 dark:text-slate-400">
         ©2023–{new Date().getFullYear()} Bootpack Digital
       </div>
     </footer>
@@ -85,7 +85,7 @@ export const ErrorShell = ({
 );
 
 export const primaryButtonClass =
-  "inline-flex items-center gap-2 rounded-full bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-600/20 transition hover:bg-indigo-700";
+  "inline-flex items-center gap-2 rounded-full bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-600/20 transition hover:bg-indigo-700 dark:bg-indigo-600 dark:shadow-none dark:hover:bg-indigo-500";
 
 export const secondaryButtonClass =
-  "inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-slate-400";
+  "inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-slate-400 dark:border-white/15 dark:bg-white/5 dark:text-slate-200 dark:hover:border-white/25 dark:hover:bg-white/10";
