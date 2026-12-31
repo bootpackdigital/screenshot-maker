@@ -1,14 +1,21 @@
 // Mirrors public/logo.svg, which is the standalone asset the social card is
 // generated from (see scripts/generate-icons.mjs). The one difference: the
 // capture brackets use currentColor here so the header can tint them per theme.
-export const Logo = ({ className }: { className?: string }) => (
+export const Logo = ({
+  className,
+  decorative = false,
+}: {
+  className?: string;
+  decorative?: boolean;
+}) => (
   <svg
     className={className}
     viewBox="0 0 64 64"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
-    role="img"
-    aria-label="Screenshot Maker"
+    {...(decorative
+      ? { "aria-hidden": true }
+      : { role: "img", "aria-label": "Screenshot Maker" })}
   >
     <defs>
       <linearGradient
@@ -43,7 +50,11 @@ export const Logo = ({ className }: { className?: string }) => (
       <circle cx="19.5" cy="19.5" r="1.9" fill="#fff" fillOpacity=".9" />
       <circle cx="26" cy="19.5" r="1.9" fill="#fff" fillOpacity=".5" />
       <circle cx="21.5" cy="31" r="3.4" fill="#fff" fillOpacity=".95" />
-      <path d="M13 49 25 36l8.5 9L39.5 39 51 49z" fill="#fff" fillOpacity=".95" />
+      <path
+        d="M13 49 25 36l8.5 9L39.5 39 51 49z"
+        fill="#fff"
+        fillOpacity=".95"
+      />
     </g>
   </svg>
 );

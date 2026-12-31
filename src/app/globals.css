@@ -4,24 +4,57 @@
   color-scheme: light dark;
   --background: #f7f7fb;
   --foreground: #020617;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --surface: #ffffff;
+  --surface-sunken: #ffffff;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --muted: #475569;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-text: #4338ca;
+  --accent-ring: rgba(79, 70, 229, 0.16);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #020617;
     --foreground: #f1f5f9;
+    --surface: #0f172a;
+    --surface-sunken: #020617;
+    --border: rgba(255, 255, 255, 0.1);
+    --border-strong: rgba(255, 255, 255, 0.2);
+    --muted: #94a3b8;
+    --accent: #4f46e5;
+    --accent-hover: #5b55f0;
+    --accent-text: #818cf8;
+    --accent-ring: rgba(129, 140, 248, 0.24);
   }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
+  --color-accent-ring: var(--accent-ring);
+  --font-sans: var(--font-ibm-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  caret-color: var(--accent-text);
+}
+
+::selection {
+  background: var(--accent-ring);
+  color: var(--foreground);
 }
