@@ -1,16 +1,19 @@
 import "./globals.css";
 
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import Script from "next/script";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const ibmPlexSans = IBM_Plex_Sans({
+  variable: "--font-ibm-plex-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-ibm-plex-mono",
   subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 const siteUrl = "https://screenshot-maker.bootpack.dev";
@@ -52,17 +55,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+    <html
+      lang="en"
+      className={`${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
+    >
+      <body className="antialiased">
         {children}
-        <script
-          async
+        {/* data-color mirrors --accent in globals.css (third-party script cannot read CSS vars) */}
+        <Script
           src="https://easycustomerfeedback.com/widget/c7ed6cd8dc304e1c94c3a1abeae633c2/embed"
+          strategy="lazyOnload"
           data-label="Send feedback"
           data-position="right"
-          data-color="#524edd"
+          data-color="#4f46e5"
         />
       </body>
     </html>
