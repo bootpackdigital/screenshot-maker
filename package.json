@@ -14,12 +14,12 @@
     "postinstall": "bunx playwright install chromium --with-deps"
   },
   "dependencies": {
-    "@hookform/resolvers": "^7.0.20",
-    "next": "^16.5.2",
-    "playwright": "^1.66.0",
+    "@hookform/resolvers": "^7.1.2",
+    "next": "^16.5.3",
+    "playwright": "^1.66.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-hook-form": "^7.93.0",
+    "react-hook-form": "^7.95.0",
     "sharp": "^0.35.6",
     "zod": "^4.6.7"
   },
@@ -29,7 +29,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "eslint": "^10.17.0",
-    "eslint-config-next": "^16.5.2",
+    "eslint-config-next": "^16.5.3",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
   },
